@@ -5,6 +5,7 @@ project:
 
 website:
   title: "Yankai Zhu (祝彦恺)"
+  favicon: assets/favicon.ico
   bread-crumbs: false
   navbar:
     left:
