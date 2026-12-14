@@ -1,0 +1,7 @@
+---
+title: "404: Page Not Found"
+---
+
+What's the voltage again?
+
+![XKCD 730 Circuit Diagram](assets/404.png)
