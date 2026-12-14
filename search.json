@@ -1,17 +1,10 @@
 [
   {
-    "objectID": "misc/resume.html",
-    "href": "misc/resume.html",
-    "title": "Resume",
-    "section": "",
-    "text": "Copyright 2026 Yankai Zhu"
-  },
-  {
     "objectID": "posts/2026-12-13-new-website.html",
     "href": "posts/2026-12-13-new-website.html",
     "title": "New Website!",
     "section": "",
-    "text": "My new website is built with Quarto. The previous iteration of my website was built with Blowfish. Before that, I used Moonwalk.\nI switched to Quarto because it is more hackable than the other options. It also supports an extended version of Markdown which allows footnotes (including in the sidebar), citations, and lots of other \\(\\LaTeX\\) features.\nThe choice of fonts was inspired by “Algorithms for Modern Hardware” by Sergey Slotin. Titles and headings use EB Garamond while body text uses Crimson Text. Simplified Chinese text uses Noto Serif SC.\nEmojis are rendered using Twemoji.\nSee below for a list of features that I have hacked into my website.\nCopyright 2026 Yankai Zhu",
+    "text": "My new website is built with Quarto. The previous iteration of my website was built with Blowfish. Before that, I used Moonwalk.\nI switched to Quarto because it is more hackable than the other options. It also supports an extended version of Markdown which allows footnotes (including in the sidebar), citations, and lots of other \\(\\LaTeX\\) features.\nThe choice of fonts was inspired by “Algorithms for Modern Hardware” by Sergey Slotin. Titles and headings use EB Garamond while body text uses Crimson Text. Simplified Chinese text uses Noto Serif SC.\nEmojis are rendered using Twemoji.\nSee below for a list of features that I have hacked into my website.",
     "crumbs": [
       "Resume",
       "Posts",
@@ -71,7 +64,7 @@
     "href": "index.html",
     "title": "About Me",
     "section": "",
-    "text": "Floating point life form 😋\nCopyright 2026 Yankai Zhu"
+    "text": "Floating point life form 😋"
   },
   {
     "objectID": "index.html#featured-links",
@@ -92,7 +85,7 @@
     "href": "posts/2026-12-14-tor.html",
     "title": "Taste of Research",
     "section": "",
-    "text": "As part of my Taste of Research (ToR) internship with Trustworthy Systems, I created a C to Pancake Transpiler.\nCopyright 2026 Yankai Zhu",
+    "text": "As part of my Taste of Research (ToR) internship with Trustworthy Systems, I created a C to Pancake Transpiler.",
     "crumbs": [
       "Resume",
       "Posts",
