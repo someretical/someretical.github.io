@@ -1,5 +1,8 @@
 ---
 title: New Website!
+format:
+  html:
+    code-tools: true
 ---
 
 My new website is built with [Quarto](https://quarto.org). The previous iteration of my website was built with [Blowfish](https://blowfish.page/). Before that, I used [Moonwalk](https://www.abhinavsaxena.com/moonwalk/).

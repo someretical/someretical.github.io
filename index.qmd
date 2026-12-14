@@ -1,5 +1,8 @@
 ---
 title: "About Me"
+format:
+  html:
+    toc: false
 ---
 
 Floating point life form 😋

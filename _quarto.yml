@@ -5,6 +5,7 @@ project:
 
 website:
   title: "Yankai Zhu (祝彦恺)"
+  bread-crumbs: false
   navbar:
     left:
       - href: misc/resume.qmd
@@ -18,7 +19,7 @@ website:
     contents:
       - section: "Posts"
         contents: posts/*
-  body-footer: Copyright 2026 Yankai Zhu
+  page-footer: "Copyright 2026 Yankai Zhu"
 
 filters:
   - type: json
@@ -66,5 +67,4 @@ format:
       light: [flatly, assets/css/github_light.scss]
       dark: [darkly, assets/css/github_dark.scss]
     css: styles.css
-    code-tools: true
     toc: true
