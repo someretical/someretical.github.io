@@ -6,12 +6,13 @@ Floating point life form 😋
 
 ## Featured Links
 
-- [Resume](/misc/resume.qmd)
-- [Taste of Research @ Trustworthy Systems](/posts/2026-12-14-tor.qmd)
+- [Resume](misc/resume.qmd)
+- [Details about my new website!](posts/2026-12-13-new-website.qmd)
+- [Taste of Research @ Trustworthy Systems](posts/2026-12-14-tor.qmd)
 - [Photo Gallery](https://gallery.yankai.dev)
-- [Github](https://github.com/someretical)
-
 
 ## Contact Details
 
-Email: `yankai.zhu [at] hotmail.com`
+- Email: `yankai.zhu [at] hotmail.com`
+- [Github](https://github.com/someretical)
+- [Linkedin](https://www.linkedin.com/in/yankai-zhu/)
