@@ -17,7 +17,7 @@ See below for a list of features that I have hacked into my website.
 
 ## Juxtapose JS
 
-I took this [photo](https://gallery.yankai.dev/photos/_DSC9073) at the [Sydney Metro Crows Nest Station Community Open day](https://www.sydneymetro.info/media/document/41051) in 2024 with the legendary [Leica Summilux-M 50mm f/1.4 ASPH](https://kenrockwell.com/leica/50mm-f14-asph.htm), although, it was mounted on an APS-C camera.
+I took this [photo](https://gallery.yankai.dev/photos/_DSC9073) at the [Sydney Metro Crows Nest Station Community Open Day](https://www.sydneymetro.info/media/document/41051) in 2024 with the legendary [Leica Summilux-M 50mm f/1.4 ASPH](https://kenrockwell.com/leica/50mm-f14-asph.htm), although, it was mounted on an APS-C camera.
 
 <div class="juxtapose">
 <img src="/assets/2026-12-13/bnw.jpg"/>
