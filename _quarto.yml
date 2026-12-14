@@ -1,0 +1,70 @@
+project:
+  type: website
+  resources: 
+    - assets/**
+
+website:
+  title: "Yankai Zhu (祝彦恺)"
+  navbar:
+    left:
+      - href: misc/resume.qmd
+        text: Resume
+      - href: https://gallery.yankai.dev
+        text: Photos
+        icon: box-arrow-up-right
+        target: _blank
+  sidebar:
+    style: "floating"
+    search: true
+    contents:
+      - section: "Posts"
+        contents: posts/*
+
+filters:
+  - type: json
+    path: filters/shiki.mjs
+
+format:
+  html:
+    include-in-header:
+      - text: |
+          <!-- Google fonts -->
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+          <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Noto+Serif+SC:wght@200..900&display=swap" rel="stylesheet">
+
+          <!-- Prism command-line prompt styles -->
+          <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/command-line/prism-command-line.min.css">
+          
+          <!-- Twemoji -->
+          <script src="https://unpkg.com/twemoji@latest/dist/twemoji.min.js" crossorigin="anonymous"></script>
+          <script>
+            document.addEventListener("DOMContentLoaded", function() {
+              twemoji.parse(document.body, {
+                folder: "svg",
+                ext: ".svg"
+              });
+            });
+          </script>
+
+          <!-- Justif -->
+          <script
+            type="module"
+            blocking="render"
+            src="https://cdn.jsdelivr.net/npm/justif@0.10.0/dist/auto.js"
+            integrity="sha384-KokQ65b7bWl+rKtZVBrqMn0GVwEszeFr5wgkwLvzolgWGhC8uxc6MGZ2aOAJ7X3/"
+            crossorigin="anonymous"
+            data-justif-selector="#quarto-document-content p:not(.no-justif):not(.no-justif p)"
+            data-justif-defer
+          ></script>
+    include-after-body:
+      text: |
+        <!-- JuxtaposeJS -->
+        <script src="https://cdn.knightlab.com/libs/juxtapose/latest/js/juxtapose.min.js"></script>
+        <link rel="stylesheet" href="https://cdn.knightlab.com/libs/juxtapose/latest/css/juxtapose.css">
+    theme:
+      light: [flatly, assets/css/github_light.scss]
+      dark: [darkly, assets/css/github_dark.scss]
+    css: styles.css
+    code-tools: true
+    toc: true

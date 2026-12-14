@@ -1,0 +1,211 @@
+---
+title: New Website!
+---
+
+My new website is built with [Quarto](https://quarto.org). The previous iteration of my website was built with [Blowfish](https://blowfish.page/). Before that, I used [Moonwalk](https://www.abhinavsaxena.com/moonwalk/).
+
+I switched to Quarto because it is more hackable than the other options. It also supports an extended version of Markdown which allows footnotes (including in the sidebar), citations, and lots of other $\LaTeX$ features.
+
+The choice of fonts was inspired by ["Algorithms for Modern Hardware" by Sergey Slotin](https://en.algorithmica.org/hpc/). Titles and headings use [EB Garamond](https://fonts.google.com/specimen/EB+Garamond) while body text uses [Crimson Text](https://fonts.google.com/specimen/Crimson+Text). Simplified Chinese text uses [Noto Serif SC](https://fonts.google.com/noto/specimen/Noto+Serif+SC).
+
+Emojis are rendered using [Twemoji](https://twemoji.twitter.com/).
+
+See below for a list of features that I have hacked into my website.
+
+## Juxtapose JS
+
+I took this [photo](https://gallery.yankai.dev/photos/_DSC9073) at the [Sydney Metro Crows Nest Station Community Open day](https://www.sydneymetro.info/media/document/41051) in 2024 with the legendary [Leica Summilux-M 50mm f/1.4 ASPH](https://kenrockwell.com/leica/50mm-f14-asph.htm), although, it was mounted on an APS-C camera.
+
+<div class="juxtapose">
+<img src="/assets/2026-12-13/bnw.jpg"/>
+<img src="/assets/2026-12-13/colour.jpg"/>
+</div>
+
+I've seen this feature used mainly in [journalism](https://www.abc.net.au/news/2025-08-10/gaza-kerem-shalom-rafah-damage-aid/105630618) (after all, it was created by the [Knight Lab](https://knightlab.northwestern.edu/)), but I think it is also useful for photography and other visual arts/design. I've also seen it used in [Factorio's FFFs](https://www.factorio.com/blog/post/fff-378) which is pretty cool.
+
+## Command Line Highlighting
+
+Provided by [Prism JS](https://prismjs.com/).
+
+See the [snippet](#lst-shiki-installation) below for an example of it in action. 
+
+CLI code blocks are written the same manner as regular code blocks, but with the `command-line` class added to the code block. Other classes such as `data-prompt` can be added to customise the prompt text. See the [Prism documentation](https://prismjs.com/plugins/command-line/) for more information.
+
+I wanted this feature because when I write documentation for my projects, I often include command line instructions. However, with regular code blocks, the prompt text (e.g. `$`) is highlighted as part of the code. This is annoying as **when I double click to copy, it includes the prompt text!** Prism JS solves this problem by marking the prompt as a separate element, which is not included when copying the code. It also allows me to display the output of a command more clearly which is useful for following along with the instructions.
+
+## Code Highlighting
+
+Provided by [Shiki](https://github.com/shikijs/shiki) (same engine used by VS Code).
+
+I wrote a custom Pandoc "JSON" filter to highlight code blocks using Shiki. The filter is located in `filters/shiki.mjs` and is used in `_quarto.yml`. The results look much better than the default highlighting provided by Quarto.
+
+```{.plaintext .command-line data-prompt="$" #lst-shiki-installation lst-cap="Installation instructions for Shiki." }
+curl -fsSL https://fnm.vercel.app/install | bash
+fnm install --lts
+npm install shiki
+```
+
+::: {.column-screen-inset}
+::: {.grid .gap-4}
+
+::: {.g-col-6}
+```{.js #lst-lodash-sample-code lst-cap="Sample JavaScript code from [Lodash](https://lodash.com/)."}
+/**
+ * Copies the values of `source` to `array`.
+ *
+ * @private
+ * @param {Array} source The array to copy values from.
+ * @param {Array} [array=[]] The array to copy values to.
+ * @returns {Array} Returns `array`.
+ */
+function copyArray(source, array) {
+  var index = -1,
+      length = source.length;
+
+  array || (array = Array(length));
+  while (++index < length) {
+    array[index] = source[index];
+  }
+  return array;
+}
+
+/**
+ * Copies properties of `source` to `object`.
+ *
+ * @private
+ * @param {Object} source The object to copy properties from.
+ * @param {Array} props The property identifiers to copy.
+ * @param {Object} [object={}] The object to copy properties to.
+ * @param {Function} [customizer] The function to customize copied values.
+ * @returns {Object} Returns `object`.
+ */
+function copyObject(source, props, object, customizer) {
+  var isNew = !object;
+  object || (object = {});
+
+  var index = -1,
+      length = props.length;
+
+  while (++index < length) {
+    var key = props[index];
+
+    var newValue = customizer
+      ? customizer(object[key], source[key], key, object, source)
+      : undefined;
+
+    if (newValue === undefined) {
+      newValue = source[key];
+    }
+    if (isNew) {
+      baseAssignValue(object, key, newValue);
+    } else {
+      assignValue(object, key, newValue);
+    }
+  }
+  return object;
+}
+```
+:::
+
+::: {.g-col-6}
+```{.js .no-shiki #lst-lodash-sample-code-no-shiki lst-cap="Sample JavaScript code from [Lodash](https://lodash.com/) **without Shiki highlighting**."}
+/**
+ * Copies the values of `source` to `array`.
+ *
+ * @private
+ * @param {Array} source The array to copy values from.
+ * @param {Array} [array=[]] The array to copy values to.
+ * @returns {Array} Returns `array`.
+ */
+function copyArray(source, array) {
+  var index = -1,
+      length = source.length;
+
+  array || (array = Array(length));
+  while (++index < length) {
+    array[index] = source[index];
+  }
+  return array;
+}
+
+/**
+ * Copies properties of `source` to `object`.
+ *
+ * @private
+ * @param {Object} source The object to copy properties from.
+ * @param {Array} props The property identifiers to copy.
+ * @param {Object} [object={}] The object to copy properties to.
+ * @param {Function} [customizer] The function to customize copied values.
+ * @returns {Object} Returns `object`.
+ */
+function copyObject(source, props, object, customizer) {
+  var isNew = !object;
+  object || (object = {});
+
+  var index = -1,
+      length = props.length;
+
+  while (++index < length) {
+    var key = props[index];
+
+    var newValue = customizer
+      ? customizer(object[key], source[key], key, object, source)
+      : undefined;
+
+    if (newValue === undefined) {
+      newValue = source[key];
+    }
+    if (isNew) {
+      baseAssignValue(object, key, newValue);
+    } else {
+      assignValue(object, key, newValue);
+    }
+  }
+  return object;
+}
+```
+:::
+
+:::
+:::
+
+## Text Justification
+
+Provided by [justif](https://github.com/lyallcooper/justif).
+
+I'm a fan of typography so the default browser text justification is not good enough for me. Coming from a $\LaTeX$ background, I am used to much better text justification. The Justif library uses the [Knuth–Plass line-breaking algorithm](https://en.wikipedia.org/wiki/Knuth%E2%80%93Plass_line-breaking_algorithm) to produce much better text justification and microtypography in general. In particular, note how punctuation is allowed to "hang" outside the margin which is a common technique in professional typesetting. Hyphens are handled particularly well as they partially "hang" outside the margin due to their larger width compared to other punctuation marks.
+
+::: {.column-inset}
+::: {.grid .gap-4}
+
+::: {.g-col-6}
+### With Justif
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam sapien lectus, sodales ac tellus in, maximus pretium velit. Interdum et malesuada fames ac ante ipsum primis in faucibus. Ut vel erat sapien. Mauris suscipit augue ante, eu viverra nulla elementum a. Nunc interdum ac est sit amet lacinia. Vivamus sit amet posuere risus, eu ornare justo. Nulla non egestas tellus. Vestibulum in sagittis neque. Phasellus tellus lorem, feugiat a felis vel, accumsan suscipit orci. Phasellus ullamcorper, enim at sollicitudin rhoncus, enim dolor ornare ex, ut lacinia erat odio in odio. Ut consectetur consectetur urna, sed semper nibh pharetra at. Suspendisse scelerisque vitae risus gravida ornare. Praesent posuere purus consequat leo egestas hendrerit. Nulla eget aliquam elit.
+
+Phasellus ultricies lectus arcu, at vestibulum dolor maximus vel. Vivamus vitae elit in dui scelerisque ultricies a non neque. Aliquam non consectetur ex. In ut mauris nunc. Mauris auctor pellentesque sapien, vitae vestibulum ligula vulputate gravida. Mauris quis erat vel enim faucibus ullamcorper a in tellus. Nullam ac aliquam nisl, eu ornare odio. Proin id nulla feugiat, tristique velit vitae, bibendum turpis. Sed ut dolor at eros maximus hendrerit in et tortor. Proin auctor felis lorem, vitae bibendum massa auctor eu.
+:::
+
+::: {.g-col-6}
+### Without Justif
+::: {.no-justif}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam sapien lectus, sodales ac tellus in, maximus pretium velit. Interdum et malesuada fames ac ante ipsum primis in faucibus. Ut vel erat sapien. Mauris suscipit augue ante, eu viverra nulla elementum a. Nunc interdum ac est sit amet lacinia. Vivamus sit amet posuere risus, eu ornare justo. Nulla non egestas tellus. Vestibulum in sagittis neque. Phasellus tellus lorem, feugiat a felis vel, accumsan suscipit orci. Phasellus ullamcorper, enim at sollicitudin rhoncus, enim dolor ornare ex, ut lacinia erat odio in odio. Ut consectetur consectetur urna, sed semper nibh pharetra at. Suspendisse scelerisque vitae risus gravida ornare. Praesent posuere purus consequat leo egestas hendrerit. Nulla eget aliquam elit.
+
+Phasellus ultricies lectus arcu, at vestibulum dolor maximus vel. Vivamus vitae elit in dui scelerisque ultricies a non neque. Aliquam non consectetur ex. In ut mauris nunc. Mauris auctor pellentesque sapien, vitae vestibulum ligula vulputate gravida. Mauris quis erat vel enim faucibus ullamcorper a in tellus. Nullam ac aliquam nisl, eu ornare odio. Proin id nulla feugiat, tristique velit vitae, bibendum turpis. Sed ut dolor at eros maximus hendrerit in et tortor. Proin auctor felis lorem, vitae bibendum massa auctor eu.
+:::
+:::
+
+:::
+:::
+
+
+### 示例文本
+
+下面这段内容无实际意义。然又用么保报更死尽起物选非动，见事远红向。公装形是城由你现。期且员示头运，造市接如拉。则却平近光衣讲德心约诗司千见。基事树年情对留门。过包主头用如说什造像相历意报。多千期病只。教越的如下终管大接生读口。张争由次论米位亚然里问被林上世。上系收到处期报科些声业边，英包表今紧条站动带天热半住。
+
+吧办诗身干更且首且大义拿诗夫，必通国使终福外且衣决行院格。英算它克平新无酒管期在目，电她且英里则决发。是朋运它福半死任三学真语。竟条太直制外落。呢您心南制果走容。为名越片法己者类定朋阿主独克山，民亲士争心。志坐来来么合利未保达。关加望或将员整家视已认所，情见故分问婚些。从给克准者约离妇几山认痛思已且。被转复建各持东斯反其。
+
+钱从夫下光把送清要上台，社士石题来工声总样好情五。男管许用或字使斯医可和。它新以双水有关爱写统见记未。论容病水本收离。装算理树个斯路看令飞神便。及轻金诗黑满。女志法望带青强将业合立更，向请场带比。形光刻黑人。完全长比争病取基身品文爱，地爸数巴美。将工女进没难观向又命足痛切可。
+
+见次如位音领度内。阿系见影完达半社。很都物都身华。式见科儿心志为。合见回朋国小她医，题诗亲干王听呢维别系更色实全。院指也太深还作斯发性，事妈于位路口反像科神脸英好。维走欢任清房主，张音能住随紧处。终西象运克愿反电断准己诗照向未，队米华但站布。喜强一决算部与电。夜一此球新或死用。
+
+几此欢日心气。深呢地公照还知，一希许丽爸有能或。马场尽吃市达看接。员答福计深从今常。怎爸利说米。所了称母称该品进干送路声。空比直化业办成条双性。终员里开求视化很认罗两书识字式。根儿做活常乎问是此花分决，最代兴作司尼石白。得华别给的，万其全代装。

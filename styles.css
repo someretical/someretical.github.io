@@ -1,0 +1,135 @@
+/* CSS from pandoc that isn't pasted in because of custom shiki pass */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+
+/* used by justif */
+#quarto-document-content p {
+  text-align: justify;
+}
+
+/* Match Prism command-line blocks to Shiki's plaintext colors. */
+body.quarto-light pre.command-line,
+body.quarto-light pre.command-line code {
+  color: var(--shiki-light) !important;
+  /* background-color: var(--shiki-light-bg) !important; */
+  text-shadow: none;
+}
+
+body.quarto-dark pre.command-line,
+body.quarto-dark pre.command-line code {
+  color: var(--shiki-dark) !important;
+  /* background-color: var(--shiki-dark-bg) !important; */
+  text-shadow: none;
+}
+
+pre.command-line {
+  font-size: 0.875em;
+}
+
+pre.command-line > code.sourceCode > .command-line-prompt {
+  display: block;
+  line-height: inherit;
+  /* Match the baseline offset of Pandoc's inline-block code lines. */
+  transform: translateY(0.125em);
+}
+
+.command-line-prompt > span {
+  display: block;
+  line-height: inherit;
+}
+
+/* used by shiki */
+body,
+.shiki,
+.shiki span,
+.shiki-code-wrapper,
+pre.command-line,
+pre.command-line code {
+  transition:
+  color 0.1s ease,
+  background-color 0.1s ease,
+  border-color 0.1s ease;
+}
+
+/* Light mode */
+body.quarto-light .shiki,
+body.quarto-light .shiki span {
+  color: var(--shiki-light) !important;
+  /* background-color: var(--shiki-light-bg) !important; */
+}
+
+body.quarto-light .shiki-code-wrapper {
+  /* background-color: var(--shiki-light-bg); */
+}
+
+/* Dark mode */
+body.quarto-dark .shiki,
+body.quarto-dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+body.quarto-dark .shiki-code-wrapper {
+  background-color: var(--shiki-dark-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .shiki,
+  .shiki span,
+  .shiki-code-wrapper,
+  pre.command-line,
+  pre.command-line code {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* Custom fonts */
+body {
+  font-family: 'Crimson Text', 'Noto Serif SC', serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'EB Garamond', 'Noto Serif SC', serif;
+  font-weight: 400;
+}
+
+/* Twemoji */
+img.emoji {
+  height: 1em;
+  width: 1em;
+  margin: 0 .05em 0 .1em;
+  vertical-align: -0.1em;
+}

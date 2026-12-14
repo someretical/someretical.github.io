@@ -1,0 +1,17 @@
+---
+title: "About Me"
+---
+
+Floating point life form 😋
+
+## Featured Links
+
+- [Resume](/misc/resume.qmd)
+- [Taste of Research @ Trustworthy Systems](/posts/2026-12-14-tor.qmd)
+- [Photo Gallery](https://gallery.yankai.dev)
+- [Github](https://github.com/someretical)
+
+
+## Contact Details
+
+Email: `yankai.zhu [at] hotmail.com`

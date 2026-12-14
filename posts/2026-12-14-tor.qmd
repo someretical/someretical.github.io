@@ -1,0 +1,43 @@
+---
+title: Taste of Research
+---
+
+As part of my Taste of Research (ToR) project, I created a [C to Pancake Transpiler](https://github.com/someretical/c2pancake).
+
+## Presentation Slides
+
+<iframe
+    src="/assets/2026-12-14/yankai_tor_presentation.pdf"
+    width="100%"
+    height="500vh"
+    style="border: none;"
+    title="ToR Presentation PDF Viewer">
+</iframe>
+
+## Report
+
+<iframe
+    src="/assets/2026-12-14/yankai_tor_report.pdf"
+    width="100%"
+    height="1100vh"
+    style="border: none;"
+    title="ToR Report PDF Viewer">
+</iframe>
+
+## Poster
+
+The poster is formatted for A1(!) printing so it will likely look cramped embedded in this page. Here is a [direct link](/assets/2026-12-14/yankai_tor_poster.pdf) to download/open in a new tab.
+
+::: {.column-screen-inset}
+::: {.grid .gap-4}
+::: {.g-col-12}
+<iframe
+    src="/assets/2026-12-14/yankai_tor_poster.pdf"
+    width="100%"
+    height="2200vh"
+    style="border: none;"
+    title="ToR Poster PDF Viewer">
+</iframe>
+:::
+:::
+:::
