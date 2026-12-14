@@ -18,6 +18,7 @@ website:
     contents:
       - section: "Posts"
         contents: posts/*
+  body-footer: Copyright 2026 Yankai Zhu
 
 filters:
   - type: json
