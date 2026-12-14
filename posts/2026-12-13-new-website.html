@@ -379,9 +379,6 @@ window.Quarto = {
         <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../posts/2026-12-13-new-website.html">Posts</a></li><li class="breadcrumb-item"><a href="../posts/2026-12-13-new-website.html">New Website!</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
@@ -389,11 +386,6 @@ window.Quarto = {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Section">
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item sidebar-item-section">
@@ -462,7 +454,7 @@ window.Quarto = {
 <p>My new website is built with <a href="https://quarto.org">Quarto</a>. The previous iteration of my website was built with <a href="https://blowfish.page/">Blowfish</a>. Before that, I used <a href="https://www.abhinavsaxena.com/moonwalk/">Moonwalk</a>.</p>
 <p>I switched to Quarto because it is more hackable than the other options. It also supports an extended version of Markdown which allows footnotes (including in the sidebar), citations, and lots of other <span class="math inline">\(\LaTeX\)</span> features.</p>
 <p>The choice of fonts was inspired by <a href="https://en.algorithmica.org/hpc/">“Algorithms for Modern Hardware” by Sergey Slotin</a>. Titles and headings use <a href="https://fonts.google.com/specimen/EB+Garamond">EB Garamond</a> while body text uses <a href="https://fonts.google.com/specimen/Crimson+Text">Crimson Text</a>. Simplified Chinese text uses <a href="https://fonts.google.com/noto/specimen/Noto+Serif+SC">Noto Serif SC</a>.</p>
-<p>Emojis are rendered using <a href="https://twemoji.twitter.com/">Twemoji</a>.</p>
+<p>Emojis are rendered using <a href="https://github.com/twitter/twemoji">Twemoji</a>.</p>
 <p>See below for a list of features that I have hacked into my website.</p>
 <section id="juxtapose-js" class="level2">
 <h2 class="anchored" data-anchor-id="juxtapose-js">Juxtapose JS</h2>
@@ -481,7 +473,7 @@ window.Quarto = {
 </section>
 <section id="code-highlighting" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="code-highlighting">Code Highlighting</h2>
-<p>Provided by <a href="https://github.com/shikijs/shiki">Shiki</a> (same engine used by VS Code).</p>
+<p>Provided by <a href="https://github.com/shikijs/shiki">Shiki</a> which is the same engine used by VS Code.</p>
 <p>I wrote a custom Pandoc “JSON” filter to highlight code blocks using Shiki. The filter is located in <code>filters/shiki.mjs</code> and is used in <code>_quarto.yml</code>. The results look much better than the default highlighting provided by Quarto.</p>
 <div id="lst-shiki-installation" class="plaintext command-line listing quarto-float quarto-figure quarto-figure-left anchored" data-prompt="$">
 <figure class="quarto-float quarto-float-lst figure">
@@ -638,8 +630,8 @@ Listing&nbsp;3: Sample JavaScript code from <a href="https://lodash.com/">Lodash
 </section>
 <section id="text-justification" class="level2 page-columns page-full">
 <h2 class="anchored" data-anchor-id="text-justification">Text Justification</h2>
-<p>Provided by <a href="https://github.com/lyallcooper/justif">justif</a>.</p>
-<p>I’m a fan of typography so the default browser text justification is not good enough for me. Coming from a <span class="math inline">\(\LaTeX\)</span> background, I am used to much better text justification. The Justif library uses the <a href="https://en.wikipedia.org/wiki/Knuth%E2%80%93Plass_line-breaking_algorithm">Knuth–Plass line-breaking algorithm</a> to produce much better text justification and microtypography in general. In particular, note how punctuation is allowed to “hang” outside the margin which is a common technique in professional typesetting. Hyphens are handled particularly well as they partially “hang” outside the margin due to their larger width compared to other punctuation marks.</p>
+<p>Provided by <a href="https://github.com/lyallcooper/justif">Justif</a>.</p>
+<p>I’m a fan of typography and also come from a <span class="math inline">\(\LaTeX\)</span> background, so the default browser text justification is not good enough for me. The Justif library uses the <a href="https://en.wikipedia.org/wiki/Knuth%E2%80%93Plass_line-breaking_algorithm">Knuth–Plass line-breaking algorithm</a> to produce much better text justification and microtypography in general. In particular, note how punctuation is allowed to “hang” outside the margin which is a common technique in professional typesetting. Hyphens are handled particularly well as they partially “hang” outside the margin due to their larger width compared to other punctuation marks.</p>
 <div class="column-inset">
 <div class="grid gap-4">
 <section id="with-justif" class="level3 g-col-6">
@@ -843,7 +835,7 @@ Listing&nbsp;3: Sample JavaScript code from <a href="https://lodash.com/">Lodash
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/someretical\.github\.io\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1258,7 +1250,7 @@ Listing&nbsp;3: Sample JavaScript code from <a href="https://lodash.com/">Lodash
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">The choice of fonts was inspired by [</span><span style="--shiki-light:#032F62;--shiki-light-text-decoration:underline;--shiki-dark:#DBEDFF;--shiki-dark-text-decoration:underline">"Algorithms for Modern Hardware" by Sergey Slotin</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">](</span><span style="--shiki-light:#24292E;--shiki-light-text-decoration:underline;--shiki-dark:#E1E4E8;--shiki-dark-text-decoration:underline">https://en.algorithmica.org/hpc/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">). Titles and headings use [</span><span style="--shiki-light:#032F62;--shiki-light-text-decoration:underline;--shiki-dark:#DBEDFF;--shiki-dark-text-decoration:underline">EB Garamond</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">](</span><span style="--shiki-light:#24292E;--shiki-light-text-decoration:underline;--shiki-dark:#E1E4E8;--shiki-dark-text-decoration:underline">https://fonts.google.com/specimen/EB+Garamond</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) while body text uses [</span><span style="--shiki-light:#032F62;--shiki-light-text-decoration:underline;--shiki-dark:#DBEDFF;--shiki-dark-text-decoration:underline">Crimson Text</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">](</span><span style="--shiki-light:#24292E;--shiki-light-text-decoration:underline;--shiki-dark:#E1E4E8;--shiki-dark-text-decoration:underline">https://fonts.google.com/specimen/Crimson+Text</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">). Simplified Chinese text uses [</span><span style="--shiki-light:#032F62;--shiki-light-text-decoration:underline;--shiki-dark:#DBEDFF;--shiki-dark-text-decoration:underline">Noto Serif SC</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">](</span><span style="--shiki-light:#24292E;--shiki-light-text-decoration:underline;--shiki-dark:#E1E4E8;--shiki-dark-text-decoration:underline">https://fonts.google.com/noto/specimen/Noto+Serif+SC</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">).</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Emojis are rendered using [</span><span style="--shiki-light:#032F62;--shiki-light-text-decoration:underline;--shiki-dark:#DBEDFF;--shiki-dark-text-decoration:underline">Twemoji</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">](</span><span style="--shiki-light:#24292E;--shiki-light-text-decoration:underline;--shiki-dark:#E1E4E8;--shiki-dark-text-decoration:underline">https://twemoji.twitter.com/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">).</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Emojis are rendered using [</span><span style="--shiki-light:#032F62;--shiki-light-text-decoration:underline;--shiki-dark:#DBEDFF;--shiki-dark-text-decoration:underline">Twemoji</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">](</span><span style="--shiki-light:#24292E;--shiki-light-text-decoration:underline;--shiki-dark:#E1E4E8;--shiki-dark-text-decoration:underline">https://github.com/twitter/twemoji</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">).</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">See below for a list of features that I have hacked into my website.</span></span>
 <span class="line"></span>
@@ -1285,7 +1277,7 @@ Listing&nbsp;3: Sample JavaScript code from <a href="https://lodash.com/">Lodash
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">## Code Highlighting</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Provided by [</span><span style="--shiki-light:#032F62;--shiki-light-text-decoration:underline;--shiki-dark:#DBEDFF;--shiki-dark-text-decoration:underline">Shiki</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">](</span><span style="--shiki-light:#24292E;--shiki-light-text-decoration:underline;--shiki-dark:#E1E4E8;--shiki-dark-text-decoration:underline">https://github.com/shikijs/shiki</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) (same engine used by VS Code).</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Provided by [</span><span style="--shiki-light:#032F62;--shiki-light-text-decoration:underline;--shiki-dark:#DBEDFF;--shiki-dark-text-decoration:underline">Shiki</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">](</span><span style="--shiki-light:#24292E;--shiki-light-text-decoration:underline;--shiki-dark:#E1E4E8;--shiki-dark-text-decoration:underline">https://github.com/shikijs/shiki</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) which is the same engine used by VS Code.</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">I wrote a custom Pandoc "JSON" filter to highlight code blocks using Shiki. The filter is located in </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`filters/shiki.mjs`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> and is used in </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">`_quarto.yml`</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">. The results look much better than the default highlighting provided by Quarto.</span></span>
 <span class="line"></span>
@@ -1421,9 +1413,9 @@ Listing&nbsp;3: Sample JavaScript code from <a href="https://lodash.com/">Lodash
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#005CC5;--shiki-light-font-weight:bold;--shiki-dark:#79B8FF;--shiki-dark-font-weight:bold">## Text Justification</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Provided by [</span><span style="--shiki-light:#032F62;--shiki-light-text-decoration:underline;--shiki-dark:#DBEDFF;--shiki-dark-text-decoration:underline">justif</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">](</span><span style="--shiki-light:#24292E;--shiki-light-text-decoration:underline;--shiki-dark:#E1E4E8;--shiki-dark-text-decoration:underline">https://github.com/lyallcooper/justif</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">).</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Provided by [</span><span style="--shiki-light:#032F62;--shiki-light-text-decoration:underline;--shiki-dark:#DBEDFF;--shiki-dark-text-decoration:underline">Justif</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">](</span><span style="--shiki-light:#24292E;--shiki-light-text-decoration:underline;--shiki-dark:#E1E4E8;--shiki-dark-text-decoration:underline">https://github.com/lyallcooper/justif</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">).</span></span>
 <span class="line"></span>
-<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">I'm a fan of typography so the default browser text justification is not good enough for me. Coming from a $\LaTeX$ background, I am used to much better text justification. The Justif library uses the [</span><span style="--shiki-light:#032F62;--shiki-light-text-decoration:underline;--shiki-dark:#DBEDFF;--shiki-dark-text-decoration:underline">Knuth–Plass line-breaking algorithm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">](</span><span style="--shiki-light:#24292E;--shiki-light-text-decoration:underline;--shiki-dark:#E1E4E8;--shiki-dark-text-decoration:underline">https://en.wikipedia.org/wiki/Knuth%E2%80%93Plass_line-breaking_algorithm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) to produce much better text justification and microtypography in general. In particular, note how punctuation is allowed to "hang" outside the margin which is a common technique in professional typesetting. Hyphens are handled particularly well as they partially "hang" outside the margin due to their larger width compared to other punctuation marks.</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">I'm a fan of typography and also come from a $\LaTeX$ background, so the default browser text justification is not good enough for me. The Justif library uses the [</span><span style="--shiki-light:#032F62;--shiki-light-text-decoration:underline;--shiki-dark:#DBEDFF;--shiki-dark-text-decoration:underline">Knuth–Plass line-breaking algorithm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">](</span><span style="--shiki-light:#24292E;--shiki-light-text-decoration:underline;--shiki-dark:#E1E4E8;--shiki-dark-text-decoration:underline">https://en.wikipedia.org/wiki/Knuth%E2%80%93Plass_line-breaking_algorithm</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) to produce much better text justification and microtypography in general. In particular, note how punctuation is allowed to "hang" outside the margin which is a common technique in professional typesetting. Hyphens are handled particularly well as they partially "hang" outside the margin due to their larger width compared to other punctuation marks.</span></span>
 <span class="line"></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">::: {.column-inset}</span></span>
 <span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">::: {.grid .gap-4}</span></span>
