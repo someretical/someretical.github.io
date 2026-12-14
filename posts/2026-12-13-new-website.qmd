@@ -17,8 +17,8 @@ See below for a list of features that I have hacked into my website.
 I took this [photo](https://gallery.yankai.dev/photos/_DSC9073) at the [Sydney Metro Crows Nest Station Community Open day](https://www.sydneymetro.info/media/document/41051) in 2024 with the legendary [Leica Summilux-M 50mm f/1.4 ASPH](https://kenrockwell.com/leica/50mm-f14-asph.htm), although, it was mounted on an APS-C camera.
 
 <div class="juxtapose">
-<img src="assets/2026-12-13/bnw.jpg"/>
-<img src="assets/2026-12-13/colour.jpg"/>
+<img src="/assets/2026-12-13/bnw.jpg"/>
+<img src="/assets/2026-12-13/colour.jpg"/>
 </div>
 
 I've seen this feature used mainly in [journalism](https://www.abc.net.au/news/2025-08-10/gaza-kerem-shalom-rafah-damage-aid/105630618) (after all, it was created by the [Knight Lab](https://knightlab.northwestern.edu/)), but I think it is also useful for photography and other visual arts/design. I've also seen it used in [Factorio's FFFs](https://www.factorio.com/blog/post/fff-378) which is pretty cool.
