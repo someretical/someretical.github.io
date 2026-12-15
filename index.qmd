@@ -7,6 +7,8 @@ format:
 
 Floating point life form 😋
 
+Looking for the previous version of my website? It's been archived at [old-hugo-blowfish.yankai.dev](https://old-hugo-blowfish.yankai.dev/).
+
 ## Featured Links
 
 - [Resume](misc/resume.qmd)
