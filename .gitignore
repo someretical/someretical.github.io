@@ -144,3 +144,10 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+_*/
+.*/
+!.vscode/
+/.quarto/
+**/*.quarto_ipynb
+node_modules/
