@@ -1,5 +1,110 @@
 [
   {
+    "objectID": "posts/2026-12-15-windows-wsl-setup.html",
+    "href": "posts/2026-12-15-windows-wsl-setup.html",
+    "title": "Setting up Windows Terminal, Powershell and WSL",
+    "section": "",
+    "text": "First, install Starship.\n\n\n  winget install starship\n\nRestart the terminal and then run the following.\n\n\n  starship preset plain-text-symbols | Out-File -FilePath \"$env:USERPROFILE\\.config\\starship.toml\" -Encoding utf8\nInstall-Module PSReadLine -Repository PSGallery -Scope CurrentUser -Force\nInstall-Module -Name CompletionPredictor -Repository PSGallery\n\nAdd the following to the end of Microsoft.PowerShell_profile.ps1. You can check the location of this file by querying the $PROFILE variable in PowerShell. Typically the path is ~\\Documents\\PowerShell\\Microsoft.PowerShell_profile.ps1.\n\n\n\nListing 1: Microsoft.PowerShell_profile.ps1\n\n\n\n\n  Import-Module -Name CompletionPredictor\nInvoke-Expression (&starship init powershell)\n\n\n\n\n\n\n\nListing 2: One liner setup for Microsoft.PowerShell_profile.ps1\n\n\n\n\n  Add-Content -Path $PROFILE -Value \"`nImport-Module -Name CompletionPredictor`nInvoke-Expression (&starship init powershell)\"\n\n\n\n\nDon’t forget to restart the terminal!",
+    "crumbs": [
+      "Resume",
+      "Posts",
+      "Setting up Windows Terminal, Powershell and WSL"
+    ]
+  },
+  {
+    "objectID": "posts/2026-12-15-windows-wsl-setup.html#windows-powershell",
+    "href": "posts/2026-12-15-windows-wsl-setup.html#windows-powershell",
+    "title": "Setting up Windows Terminal, Powershell and WSL",
+    "section": "",
+    "text": "First, install Starship.\n\n\n  winget install starship\n\nRestart the terminal and then run the following.\n\n\n  starship preset plain-text-symbols | Out-File -FilePath \"$env:USERPROFILE\\.config\\starship.toml\" -Encoding utf8\nInstall-Module PSReadLine -Repository PSGallery -Scope CurrentUser -Force\nInstall-Module -Name CompletionPredictor -Repository PSGallery\n\nAdd the following to the end of Microsoft.PowerShell_profile.ps1. You can check the location of this file by querying the $PROFILE variable in PowerShell. Typically the path is ~\\Documents\\PowerShell\\Microsoft.PowerShell_profile.ps1.\n\n\n\nListing 1: Microsoft.PowerShell_profile.ps1\n\n\n\n\n  Import-Module -Name CompletionPredictor\nInvoke-Expression (&starship init powershell)\n\n\n\n\n\n\n\nListing 2: One liner setup for Microsoft.PowerShell_profile.ps1\n\n\n\n\n  Add-Content -Path $PROFILE -Value \"`nImport-Module -Name CompletionPredictor`nInvoke-Expression (&starship init powershell)\"\n\n\n\n\nDon’t forget to restart the terminal!",
+    "crumbs": [
+      "Resume",
+      "Posts",
+      "Setting up Windows Terminal, Powershell and WSL"
+    ]
+  },
+  {
+    "objectID": "posts/2026-12-15-windows-wsl-setup.html#windows-terminal",
+    "href": "posts/2026-12-15-windows-wsl-setup.html#windows-terminal",
+    "title": "Setting up Windows Terminal, Powershell and WSL",
+    "section": "Windows Terminal",
+    "text": "Windows Terminal\nInstall CaskaydiaCove Nerd Font from https://github.com/ryanoasis/nerd-fonts/releases/ and use the Mono Nerd Font version for Windows Terminal.\n\nMono means no ligatures\nNerd Font means it includes the powerline symbols\n\nShift click settings button in Windows terminal to open settings.json. Then, add the following to the schemes array (not themes!) and select the newly added theme.\n\n\n  {\n  \"name\" : \"Gruvbox Dark\",\n  \"background\" : \"#282828\",\n  \"black\" : \"#282828\",\n  \"blue\" : \"#458588\",\n  \"brightBlack\" : \"#928374\",\n  \"brightBlue\" : \"#83A598\",\n  \"brightCyan\" : \"#8EC07C\",\n  \"brightGreen\" : \"#B8BB26\",\n  \"brightPurple\" : \"#D3869B\",\n  \"brightRed\" : \"#FB4934\",\n  \"brightWhite\" : \"#EBDBB2\",\n  \"brightYellow\" : \"#FABD2F\",\n  \"cyan\" : \"#689D6A\",\n  \"foreground\" : \"#EBDBB2\",\n  \"green\" : \"#98971A\",\n  \"purple\" : \"#B16286\",\n  \"red\" : \"#CC241D\",\n  \"white\" : \"#A89984\",\n  \"yellow\" : \"#D79921\"\n}\n\nSet profiles.defaults to the following. Replace backgroundImage as necessary.\n\n\n  {\n    \"backgroundImage\": \"...\",\n    \"backgroundImageOpacity\": 0.05,\n    \"colorScheme\": \"Gruvbox Dark\",\n    \"font\":\n    {\n        \"face\": \"CaskaydiaCove Nerd Font Mono\",\n        \"features\":\n        {\n            \"calt\": 0\n        }\n    },\n    \"opacity\": 100,\n    \"useAcrylic\": false\n}\n\nDon’t forget to restart Windows Terminal after making these changes!",
+    "crumbs": [
+      "Resume",
+      "Posts",
+      "Setting up Windows Terminal, Powershell and WSL"
+    ]
+  },
+  {
+    "objectID": "posts/2026-12-15-windows-wsl-setup.html#wsl",
+    "href": "posts/2026-12-15-windows-wsl-setup.html#wsl",
+    "title": "Setting up Windows Terminal, Powershell and WSL",
+    "section": "WSL",
+    "text": "WSL\nAfter creating a new WSL instance and creating a new user, first restart WSL.\n\n\n  wsl --terminate\n\nThen, run the following command.\n\n\n\n\n\n\nCaution\n\n\n\nThe only supported distributions are Ubuntu and Debian. On Debian, curl and python3 need to be installed first.\n\n\n  sudo apt update && sudo apt install curl python3\n\n\n\n\n\n\n\n\n\nTip\n\n\n\nThe script can be configured with the following options.\n\n-d, --dev - Optional flag to install build-essential development tools.\n--git-username - Git username to use in the global configuration. Defaults to someretical.\n--git-email - Git email address for commits. Defaults to the configured GitHub noreply address.\n--starship-preset - Starship prompt theme to install. Defaults to plain-text-symbols.\n\nAll options are optional. If omitted, the script uses the defaults, with development tools excluded unless --dev is specified.\n\n\n\n\n  curl -sL wsl.yankai.dev | python3\n\n\n\n\nListing 3: WSL setup script with options\n\n\n\n\n  curl -sL https://wsl.yankai.dev | python3 - \\\n    --dev \\\n    --git-username \"johndoe\" \\\n    --git-email \"john@example.com\" \\\n    --starship-preset \"nerd-font-symbols\"\n\n\n\n\nDon’t forget to restart the terminal after making these changes!",
+    "crumbs": [
+      "Resume",
+      "Posts",
+      "Setting up Windows Terminal, Powershell and WSL"
+    ]
+  },
+  {
+    "objectID": "posts/2023-12-01-using-the-odt.html",
+    "href": "posts/2023-12-01-using-the-odt.html",
+    "title": "Using the Office Deployment Tool (ODT)",
+    "section": "",
+    "text": "The Office Deployment Tool (ODT) is supposed to be used by IT administrators to deploy the Microsoft Office Suite in an enterprise environment. As such, Microsoft is incentivised to make the process as configurable and streamlined as possible. In short, the experience we get with the ODT is very different to the experience we would get from trying to install the retail version of Microsoft Office which has proven much more difficult to customise.\nFirst, download the tool. If the link breaks, try here.\nPlace the config.xml file in the same directory as the downloaded setup.exe.\n\n\n\n\n\n\nTip\n\n\n\nReplace SourcePath=\"D:\\Other apps\\ODT\" with a path in the same volume (drive) as setup.exe. This is where the deployment files will be downloaded to.\nIn my case, I have also excluded Groove, Lync, OneDrive and Teams from being installed because I don’t need them. I’ve also specified the British English locale.\n\n\n\n\n\nListing 1: config.xml\n\n\n\n\n  &lt;!-- Office 365 client configuration file sample. To be used for Office 365 ProPlus apps,\n     Office 365 Business apps, Project Pro for Office 365 and Visio Pro for Office 365.\n\n     For detailed information regarding configuration options visit: http://aka.ms/ODT.\n     To use the configuration file be sure to remove the comments\n\n     The following sample allows you to download and install the 64 bit version of the Office 365 ProPlus apps\n     and Visio Pro for Office 365 directly from the Office CDN using the Current Channel\n     settings  --&gt;\n\n&lt;Configuration&gt;\n  &lt;Add SourcePath=\"D:\\Other apps\\ODT\" OfficeClientEdition=\"64\" Channel=\"Current\"&gt;\n    &lt;Product ID=\"O365ProPlusRetail\"&gt;\n      &lt;Language ID=\"en-gb\" /&gt;\n      &lt;ExcludeApp ID=\"Groove\" /&gt;\n      &lt;ExcludeApp ID=\"Lync\" /&gt;\n      &lt;ExcludeApp ID=\"OneDrive\" /&gt;\n      &lt;ExcludeApp ID=\"Teams\" /&gt;\n    &lt;/Product&gt;\n  &lt;/Add&gt;\n  &lt;Updates Enabled=\"TRUE\" Channel=\"Current\" /&gt;\n&lt;/Configuration&gt;\n\n\n\n\nOnce config.xml has been created, run the following command to download the deployment files.\n\n\n  .\\setup.exe /download config.xml\n\nIf you poke around in the SourcePath directory, you’ll find a bunch of .cab files. Those are the deployment files. Presumably it’s so IT administrators only have to download it once from Microsoft’s CDN and then they can install to all the devices on the network locally.\nTo install the files, run the following command.\n\n\n  .\\setup.exe /configure config.xml\n\nA bit unexpected that the option is called configure but it gets the job done well enough. Both these operations will take a while and there is no progress bar.\nNow, Microsoft Office should be installed. See here if you don’t want to pay for a license. However, only the 180 day refresh option works.",
+    "crumbs": [
+      "Resume",
+      "Posts",
+      "Using the Office Deployment Tool (ODT)"
+    ]
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "About Me",
+    "section": "",
+    "text": "Floating point life form 😋"
+  },
+  {
+    "objectID": "index.html#featured-links",
+    "href": "index.html#featured-links",
+    "title": "About Me",
+    "section": "Featured Links",
+    "text": "Featured Links\n\nResume\nDetails about my new website!\nTaste of Research @ Trustworthy Systems\nPhoto Gallery"
+  },
+  {
+    "objectID": "index.html#contact-details",
+    "href": "index.html#contact-details",
+    "title": "About Me",
+    "section": "Contact Details",
+    "text": "Contact Details\n\nEmail: yankai.zhu [at] hotmail.com\nGithub\nLinkedin"
+  },
+  {
+    "objectID": "posts/2023-05-22-building-qt-statically.html",
+    "href": "posts/2023-05-22-building-qt-statically.html",
+    "title": "Building Qt6 Statically on W11 with MSVC",
+    "section": "",
+    "text": "First, make sure the following dependencies are installed.\nAll commands are assumed to be run from the Visual Studio \\(\\geq\\) 2022 x64 developer command prompt.\nAnother prerequisite is that we need to statically compile OpenSSL. The environment variable OPENSSL_BASE_DIR should be set to the source directory.\nThe no-shared flag is required to build .lib files that can be linked statically. We do not want .lib files that point to .dll files because the linker will do its job just fine but the program will choke when it runs.\nNow we can configure and build Qt. We will be building a bare-bones version of Qt to reduce the build time.\nNow we need to permanently set the environment variable OPENSSL_ROOT_DIR=%OPENSSL_OUTPUT_DIR%. This is only required for building a static executable. It will still work we deploy the executable to another machine where OPENSSL_ROOT_DIR is not set.\nIt should be easy enough to install the shared build for Qt using the official launcher. The launcher should add the shared libraries to the PATH as well. If not, manually add the libraries. The path should look similar to E:\\Qt\\6.5.0\\msvc2019_64\\bin.\nThe CMake configuration below will build a statically linked executable in the release configuration and a dynamically linked one in the debug configuration.",
+    "crumbs": [
+      "Resume",
+      "Posts",
+      "Building Qt6 Statically on W11 with MSVC"
+    ]
+  },
+  {
+    "objectID": "posts/2023-05-22-building-qt-statically.html#extras",
+    "href": "posts/2023-05-22-building-qt-statically.html#extras",
+    "title": "Building Qt6 Statically on W11 with MSVC",
+    "section": "Extras",
+    "text": "Extras\nAdding the configuration below to the end of your CMakeLists.txt will build an exectuable that doesn’t spawn a separate console window when you launch it. This only happens if you build the project in release mode though.\n\n\n  IF (CMAKE_BUILD_TYPE MATCHES Release)\n    set_target_properties(FileSyncer PROPERTIES WIN32_EXECUTABLE TRUE)\nENDIF ()",
+    "crumbs": [
+      "Resume",
+      "Posts",
+      "Building Qt6 Statically on W11 with MSVC"
+    ]
+  },
+  {
     "objectID": "posts/2026-12-13-new-website.html",
     "href": "posts/2026-12-13-new-website.html",
     "title": "New Website!",
@@ -58,27 +163,6 @@
       "Posts",
       "New Website!"
     ]
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "About Me",
-    "section": "",
-    "text": "Floating point life form 😋"
-  },
-  {
-    "objectID": "index.html#featured-links",
-    "href": "index.html#featured-links",
-    "title": "About Me",
-    "section": "Featured Links",
-    "text": "Featured Links\n\nResume\nDetails about my new website!\nTaste of Research @ Trustworthy Systems\nPhoto Gallery"
-  },
-  {
-    "objectID": "index.html#contact-details",
-    "href": "index.html#contact-details",
-    "title": "About Me",
-    "section": "Contact Details",
-    "text": "Contact Details\n\nEmail: yankai.zhu [at] hotmail.com\nGithub\nLinkedin"
   },
   {
     "objectID": "posts/2026-12-14-tor.html",

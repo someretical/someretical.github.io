@@ -61,8 +61,6 @@ pre.command-line {
 pre.command-line > code.sourceCode > .command-line-prompt {
   display: block;
   line-height: inherit;
-  /* Match the baseline offset of Pandoc's inline-block code lines. */
-  transform: translateY(0.125em);
 }
 
 .command-line-prompt > span {
