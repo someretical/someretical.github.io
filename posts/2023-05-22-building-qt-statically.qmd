@@ -43,7 +43,7 @@ The `no-shared` flag is required to build `.lib` files that can be linked static
 Now we can configure and build Qt. We will be building a bare-bones version of Qt to reduce the build time.
 
 ::: {.callout-important}
-All the paths should use backslashes (`\\`) as separators except for `OPENSSL_OUTPUT_DIR` which should use forward slashes (`/`)!
+All the paths should use backslashes (`\`) as separators except for `OPENSSL_OUTPUT_DIR` which should use forward slashes (`/`)!
 :::
 
 ```{.plaintext .command-line data-prompt=">" }
@@ -115,7 +115,7 @@ Now we need to permanently set the environment variable `OPENSSL_ROOT_DIR=%OPENS
 It should be easy enough to install the shared build for Qt using the official launcher. The launcher should add the shared libraries to the PATH as well. If not, manually add the libraries. The path should look similar to `E:\Qt\6.5.0\msvc2019_64\bin`.
 
 ::: {.callout-important}
-Make sure to use backslashes (`\\`) for the Qt shared library path!
+Make sure to use backslashes (`\`) for the Qt shared library path!
 :::
 
 The CMake configuration below will build a statically linked executable in the release configuration and a dynamically linked one in the debug configuration.
