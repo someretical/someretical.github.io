@@ -24,7 +24,7 @@ As part of my Taste of Research (ToR) internship with [Trustworthy Systems](http
 
 The poster is formatted for A1(!) printing so it will likely look cramped embedded in this page. Here is a [direct link](/assets/2026-12-14/yankai_tor_poster.pdf) to download/open in a new tab.
 
-::: {.column-screen-inset}
+::: {.column-page}
 ::: {.grid .gap-4}
 ::: {.g-col-12}
 <iframe
