@@ -1,0 +1,58 @@
+---
+title: Using the Office Deployment Tool (ODT)
+---
+
+The Office Deployment Tool (ODT) is supposed to be used by IT administrators to deploy the Microsoft Office Suite in an enterprise environment. As such, Microsoft is incentivised to make the process as configurable and streamlined as possible. In short, the experience we get with the ODT is very different to the experience we would get from trying to install the retail version of Microsoft Office which has proven much more difficult to customise.
+
+First, [download the tool](https://www.microsoft.com/en-us/download/details.aspx?id=49117). If the link breaks, try [here](https://learn.microsoft.com/en-gb/deployoffice/overview-office-deployment-tool#download-the-office-deployment-tool).
+
+Place the `config.xml` file in the same directory as the downloaded `setup.exe`.
+
+::: {.callout-tip}
+Replace `SourcePath="D:\Other apps\ODT"` with a path **in the same volume (drive)** as `setup.exe`. This is where the deployment files will be downloaded to.
+
+In my case, I have also excluded Groove, Lync, OneDrive and Teams from being installed because I don't need them. I've also specified the British English locale.
+:::
+
+```{.xml #lst-config-xml lst-cap="`config.xml`"}
+<!-- Office 365 client configuration file sample. To be used for Office 365 ProPlus apps,
+     Office 365 Business apps, Project Pro for Office 365 and Visio Pro for Office 365.
+
+     For detailed information regarding configuration options visit: http://aka.ms/ODT.
+     To use the configuration file be sure to remove the comments
+
+     The following sample allows you to download and install the 64 bit version of the Office 365 ProPlus apps
+     and Visio Pro for Office 365 directly from the Office CDN using the Current Channel
+     settings  -->
+
+<Configuration>
+  <Add SourcePath="D:\Other apps\ODT" OfficeClientEdition="64" Channel="Current">
+    <Product ID="O365ProPlusRetail">
+      <Language ID="en-gb" />
+      <ExcludeApp ID="Groove" />
+      <ExcludeApp ID="Lync" />
+      <ExcludeApp ID="OneDrive" />
+      <ExcludeApp ID="Teams" />
+    </Product>
+  </Add>
+  <Updates Enabled="TRUE" Channel="Current" />
+</Configuration>
+```
+
+Once `config.xml` has been created, run the following command to download the deployment files.
+
+```{.plaintext .command-line data-prompt=">"}
+.\setup.exe /download config.xml
+```
+
+If you poke around in the `SourcePath` directory, you'll find a bunch of `.cab` files. Those are the deployment files. Presumably it's so IT administrators only have to download it once from Microsoft's CDN and then they can install to all the devices on the network locally.
+
+To install the files, run the following command.
+
+```{.plaintext .command-line data-prompt=">" }
+.\setup.exe /configure config.xml
+```
+
+A bit unexpected that the option is called `configure` but it gets the job done well enough. Both these operations will take a while and there is no progress bar.
+
+Now, Microsoft Office should be installed. See [here](https://github.com/massgravel/Microsoft-Activation-Scripts) if you don't want to pay for a license. However, only the 180 day refresh option works.

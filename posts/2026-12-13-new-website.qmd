@@ -48,7 +48,7 @@ fnm install --lts
 npm install shiki
 ```
 
-::: {.column-screen-inset}
+::: {.column-page}
 ::: {.grid .gap-4}
 
 ::: {.g-col-6}

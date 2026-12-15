@@ -3,6 +3,10 @@ project:
   resources: 
     - assets/**
 
+# generated sidebar file for the website
+metadata-files:
+  - _sidebar-generated.yml
+
 website:
   title: "Yankai Zhu (祝彦恺)"
   favicon: assets/favicon.ico
@@ -15,16 +19,11 @@ website:
         text: Photos
         icon: box-arrow-up-right
         target: _blank
-  sidebar:
-    style: "floating"
-    contents:
-      - section: "Posts"
-        contents: posts/*
   page-footer: "Copyright 2026 Yankai Zhu"
 
 filters:
   - type: json
-    path: filters/shiki.mjs
+    path: scripts/shiki.mjs
 
 format:
   html:
@@ -67,5 +66,5 @@ format:
     theme:
       light: [flatly, assets/css/github_light.scss]
       dark: [darkly, assets/css/github_dark.scss]
-    css: styles.css
+    css: /assets/css/styles.css
     toc: true

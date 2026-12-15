@@ -1,0 +1,11 @@
+website:
+  sidebar:
+    style: "floating"
+    contents:
+      - section: "Posts"
+        contents:
+          - "posts/2026-12-15-windows-wsl-setup.qmd"
+          - "posts/2026-12-14-tor.qmd"
+          - "posts/2026-12-13-new-website.qmd"
+          - "posts/2023-12-01-using-the-odt.qmd"
+          - "posts/2023-05-22-building-qt-statically.qmd"
